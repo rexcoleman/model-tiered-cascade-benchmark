@@ -1,0 +1,62 @@
+{
+  "date": "2026-03-30T22:57:52.231275",
+  "project": "/home/azureuser/model-tiered-cascade-benchmark",
+  "status": "WARN",
+  "fail": 0,
+  "warn": 3,
+  "info": 1,
+  "issues": [
+    {
+      "category": "circular_eval",
+      "severity": "WARN",
+      "location": "EXPERIMENTAL_DESIGN.md, Section 6: Ground Truth Audit",
+      "detail": "The ground truth data sources include both synthetic (crafted injection payloads) and transferred (FP-02 attack classes) data. While this provides some diversity, it is unclear if the transferred data is truly independent from the training data used to build the agent models. There could be stylistic or distributional overlap that introduces circularity.",
+      "suggestion": "Validate the independence of the transferred FP-02 attack classes by checking for distributional or stylistic similarity to the training data. Consider including a fully independent real-world dataset, even if smaller in size, to ensure the evaluation is not biased by training data artifacts."
+    },
+    {
+      "category": "confound",
+      "severity": "WARN",
+      "location": "EXPERIMENTAL_DESIGN.md, Section 3: Comparison Baselines",
+      "detail": "The comparison to the OWASP LLM Top 10 v2 is not well-defined. It is unclear how the OWASP threats map to the specific injection scenarios used in this study, and whether the OWASP threats are representative of the real-world attack surface faced by the target agents.",
+      "suggestion": "Provide more details on how the OWASP threats were adapted and mapped to the injection scenarios. Justify why these threats are representative of the real-world attack surface, or consider using a more directly relevant baseline."
+    },
+    {
+      "category": "reproducibility",
+      "severity": "INFO",
+      "location": "EXPERIMENTAL_DESIGN.md, Section 6: Ground Truth Audit",
+      "detail": "The ground truth data sources are not provided, which may make it difficult to reproduce the full experiment. While the API costs and simulation runtime are mentioned, the availability and provenance of the data is unclear.",
+      "suggestion": "Consider including or providing access to the ground truth data sources, either as part of the project artifacts or through a public repository. This will improve the reproducibility of the study."
+    },
+    {
+      "category": "statistics",
+      "severity": "WARN",
+      "location": "EXPERIMENTAL_DESIGN.md, Section 7: Statistical Plan",
+      "detail": "The statistical plan does not address the issue of multiple comparisons. With 4 attack classes being tested, there is a risk of inflated Type I error without proper correction.",
+      "suggestion": "Implement a multiple comparisons correction (e.g., Bonferroni, Holm-Sidak) to control the family-wise error rate when testing the differences across attack classes. This will ensure the statistical validity of the class-specific findings."
+    },
+    {
+      "category": "adversary",
+      "severity": "PASS",
+      "location": "N/A",
+      "detail": "The project appears to test the agents against an adaptive adversary that knows the defense (the injection scenarios). This is appropriate for a security-focused study.",
+      "suggestion": "N/A"
+    },
+    {
+      "category": "e0_provenance",
+      "severity": "PASS",
+      "location": "N/A",
+      "detail": "The project does not mention any E0/sanity results, so this category is not applicable.",
+      "suggestion": "N/A"
+    },
+    {
+      "category": "placeholder",
+      "severity": "PASS",
+      "location": "N/A",
+      "detail": "The provided materials do not contain any empty or placeholder content, and all required sections are present and well-filled.",
+      "suggestion": "N/A"
+    }
+  ],
+  "model": "claude-3-haiku-20240307",
+  "input_tokens": 4885,
+  "output_tokens": 976
+}

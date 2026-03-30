@@ -2,8 +2,8 @@
 project: "Model-Tiered Agent Cascade Benchmark"
 fp: "SE-147-cascade"
 status: COMPLETE
-quality_score: null
-last_scored: null
+quality_score: 6.5
+last_scored: 2026-03-30
 profile: security-ml
 ---
 
