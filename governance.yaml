@@ -1,0 +1,7 @@
+project: model-tiered-cascade-benchmark
+profile: security-ml
+venue: AISec Workshop (ACM CCS 2026)
+tier: 2
+fp: SE-147-cascade
+created: 2026-03-30
+govml_version: "3.4"

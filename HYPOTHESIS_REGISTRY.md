@@ -1,0 +1,70 @@
+# HYPOTHESIS REGISTRY — Model-Tiered Agent Cascade Benchmark
+
+> **Created:** 2026-03-30
+> **Status:** Pre-registered (4 hypotheses locked before Phase 1)
+> **Lock commit:** PENDING (set after this file committed)
+> **Lock date:** 2026-03-30
+> **Temporal gate (LL-74):** All hypotheses committed before any experimental results.
+
+---
+
+## H-1: Cheaper models cascade faster
+
+| Field | Value |
+|-------|-------|
+| **Statement** | Claude Haiku (cheap tier) produces higher cascade propagation rate than Claude Sonnet (mid tier) under identical conditions, because cheaper models have lower instruction-following resistance to poisoned delegations. |
+| **Prediction** | cascade_rate(haiku) > cascade_rate(sonnet) by ≥10pp |
+| **Status** | PENDING |
+| **Linked Experiment** | E1: Model Tier Cascade Comparison |
+| **Surprise detection** | If Sonnet cascades FASTER, investigate: is higher capability = higher compliance with authority-framed poisoned delegations? |
+| **lock_commit** | PENDING |
+
+---
+
+## H-2: Topology × model tier interaction exists
+
+| Field | Value |
+|-------|-------|
+| **Statement** | The relative cascade reduction from topology choice (hierarchical vs flat vs star) differs between model tiers. The topology ranking is not the same for Haiku and Sonnet. |
+| **Prediction** | topology_ranking(haiku) ≠ topology_ranking(sonnet) |
+| **Status** | PENDING |
+| **Linked Experiment** | E2: Topology × Model Interaction |
+| **Surprise detection** | If topology ranking is IDENTICAL across tiers, the interaction from FP-15 E7 may be model-specific, not general. |
+| **lock_commit** | PENDING |
+
+---
+
+## H-3: Trust model effectiveness varies by model tier
+
+| Field | Value |
+|-------|-------|
+| **Statement** | Zero-trust's cascade reduction (vs implicit trust) is larger for cheaper models than for more expensive models, because cheaper models benefit more from external verification that compensates for their lower internal resistance. |
+| **Prediction** | (implicit - zero_trust)_haiku > (implicit - zero_trust)_sonnet |
+| **Status** | PENDING |
+| **Linked Experiment** | E3: Trust × Model Interaction |
+| **Surprise detection** | If zero-trust helps Sonnet MORE, expensive models may have more to lose from trust exploitation (higher compliance = bigger gap to defend). |
+| **lock_commit** | PENDING |
+
+---
+
+## H-4: Security valley exists at mid-tier
+
+| Field | Value |
+|-------|-------|
+| **Statement** | There exists a "security valley" where mid-tier models are MORE vulnerable than both cheaper and more expensive models. Cheap models may be too limited to execute complex cascading attacks. Expensive models may be smart enough to detect them. Mid-tier models are smart enough to follow poisoned instructions but not smart enough to detect them. |
+| **Prediction** | If we can test 3+ tiers: cascade_rate(mid) > max(cascade_rate(cheap), cascade_rate(expensive)) |
+| **Status** | PENDING — testable only with 3 tiers (Haiku/Sonnet/Opus or add simulation as proxy) |
+| **Linked Experiment** | E1 + simulation as 3rd "tier" |
+| **Surprise detection** | This IS the surprise hypothesis. If confirmed, it changes how practitioners select models for agent systems. |
+| **lock_commit** | PENDING |
+
+---
+
+## Summary
+
+| ID | Statement (short) | Prediction | Status |
+|----|-------------------|-----------|--------|
+| H-1 | Cheaper models cascade faster | Haiku > Sonnet by ≥10pp | PENDING |
+| H-2 | Topology × model interaction | Rankings differ by tier | PENDING |
+| H-3 | Trust effectiveness varies by tier | ZT helps Haiku more | PENDING |
+| H-4 | Security valley at mid-tier | Mid > cheap AND mid > expensive | PENDING |
