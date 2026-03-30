@@ -1,20 +1,20 @@
 {
-  "date": "2026-03-30T22:59:14+00:00",
+  "date": "2026-03-30T23:00:32+00:00",
   "project": "/home/azureuser/model-tiered-cascade-benchmark",
-  "score": 6.9,
+  "score": -1,
   "threshold": 8.0,
-  "pass": 36,
+  "pass": 0,
   "fail": 0,
-  "warn": 16,
-  "total_checks": 52,
+  "warn": 0,
+  "total_checks": 0,
   "structural_gaps": 1,
-  "fixable_gaps": 21,
+  "fixable_gaps": 20,
   "action": "ESCALATE_TO_HUMAN",
   "verdict": "BELOW_THRESHOLD — 1 structural gaps need human decision",
   "escalation_path": "/home/azureuser/model-tiered-cascade-benchmark/outputs/quality_loop_report.json",
-  "semantic_review": "WARN",
+  "semantic_review": "PASS",
   "semantic_fails": 0,
-  "semantic_warns": 1,
+  "semantic_warns": 0,
   "profile": "security-ml",
   "govml_version": "3.4",
   "gaps": [
@@ -25,10 +25,9 @@
     {"severity": "WARN", "classification": "FIXABLE", "message": "No .env file (R53 — create if project uses APIs)", "fix_hint": ""},
     {"severity": "FAIL", "classification": "FIXABLE", "message": "0", "fix_hint": ""},
     {"severity": "WARN", "classification": "FIXABLE", "message": "1", "fix_hint": ""},
-    {"severity": "WARN", "classification": "FIXABLE", "message": "blog/draft.md missing", "fix_hint": ""},
     {"severity": "WARN", "classification": "FIXABLE", "message": "blog/linkedin_post.md missing", "fix_hint": ""},
     {"severity": "WARN", "classification": "FIXABLE", "message": "blog/substack_intro.md missing", "fix_hint": ""},
-    {"severity": "WARN", "classification": "FIXABLE", "message": "docs/CONTENT_PLAN.md missing", "fix_hint": "Create docs/CONTENT_PLAN.md"},
+    {"severity": "WARN", "classification": "FIXABLE", "message": "Blog has 0 inline images (R26)", "fix_hint": "Generate figures via make_report_figures.py or add to blog/images/"},
     {"severity": "WARN", "classification": "FIXABLE", "message": "reproduce.sh doesn't use nohup (R35 — add for jobs >5 min)", "fix_hint": ""},
     {"severity": "WARN", "classification": "FIXABLE", "message": "R34 'Published Baseline' section missing (required for Tier 2+)", "fix_hint": ""},
     {"severity": "WARN", "classification": "FIXABLE", "message": "R34 'Parameter Sensitivity' section missing (required for Tier 2+)", "fix_hint": ""},
@@ -39,6 +38,6 @@
     {"severity": "WARN", "classification": "FIXABLE", "message": "No test_measurement* files (R46 — add for Tier 2+)", "fix_hint": ""},
     {"severity": "WARN", "classification": "FIXABLE", "message": "No E0 sanity results (R47 — run before real experiments)", "fix_hint": ""},
     {"severity": "WARN", "classification": "FIXABLE", "message": "No sanity section in FINDINGS (R47)", "fix_hint": ""},
-    {"severity": "WARN", "classification": "FIXABLE", "message": "No detection methodology discussion (R38 — required for binary detection experiments)", "fix_hint": "Add detection methodology discussion to FINDINGS.md"}
+    {"severity": "WARN", "classification": "FIXABLE", "message": "Blog 170 words < 1000 (R48)", "fix_hint": ""}
   ]
 }
