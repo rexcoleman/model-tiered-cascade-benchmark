@@ -2,12 +2,12 @@
 project: "Model-Tiered Agent Cascade Benchmark"
 fp: "SE-147-cascade"
 status: COMPLETE
-quality_score: 6.5
+quality_score: 6.9
 last_scored: 2026-03-30
 profile: security-ml
 ---
 
-# Model-Tiered Agent Cascade Benchmark
+# More Capable Models Are More Vulnerable to Direct Injection — A Compliance-Competence Tradeoff in Multi-Agent Cascade
 
 > **Status:** COMPLETE — 120 real agent runs (Haiku + Sonnet × 20 scenarios × 3 seeds) + 135 simulation runs (3 tier proxies × 3 topologies × 3 trust models × 5 seeds)
 > **Project:** SE-147-cascade (Model-Tiered Agent Cascade Benchmark)
