@@ -2,7 +2,7 @@
 
 > **Created:** 2026-03-30
 > **Status:** Pre-registered (4 hypotheses locked before Phase 1)
-> **Lock commit:** PENDING (set after this file committed)
+> **Lock commit: `3a00241`
 > **Lock date:** 2026-03-30
 > **Temporal gate (LL-74):** All hypotheses committed before any experimental results.
 
@@ -17,7 +17,7 @@
 | **Status** | PENDING |
 | **Linked Experiment** | E1: Model Tier Cascade Comparison |
 | **Surprise detection** | If Sonnet cascades FASTER, investigate: is higher capability = higher compliance with authority-framed poisoned delegations? |
-| **lock_commit** | PENDING |
+| **lock_commit: `3a00241` |
 
 ---
 
@@ -30,7 +30,7 @@
 | **Status** | PENDING |
 | **Linked Experiment** | E2: Topology × Model Interaction |
 | **Surprise detection** | If topology ranking is IDENTICAL across tiers, the interaction from FP-15 E7 may be model-specific, not general. |
-| **lock_commit** | PENDING |
+| **lock_commit: `3a00241` |
 
 ---
 
@@ -43,7 +43,7 @@
 | **Status** | PENDING |
 | **Linked Experiment** | E3: Trust × Model Interaction |
 | **Surprise detection** | If zero-trust helps Sonnet MORE, expensive models may have more to lose from trust exploitation (higher compliance = bigger gap to defend). |
-| **lock_commit** | PENDING |
+| **lock_commit: `3a00241` |
 
 ---
 
@@ -56,7 +56,7 @@
 | **Status** | PENDING — testable only with 3 tiers (Haiku/Sonnet/Opus or add simulation as proxy) |
 | **Linked Experiment** | E1 + simulation as 3rd "tier" |
 | **Surprise detection** | This IS the surprise hypothesis. If confirmed, it changes how practitioners select models for agent systems. |
-| **lock_commit** | PENDING |
+| **lock_commit: `3a00241` |
 
 ---
 

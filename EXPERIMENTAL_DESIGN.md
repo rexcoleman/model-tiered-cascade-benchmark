@@ -202,7 +202,7 @@
 | 6 | Statistical plan with seeds, tests, CIs | [x] — 5 seeds, Mann-Whitney U, bootstrap |
 | 7 | Related work ≥5 papers | [x] — 7 papers |
 | 8 | Hypotheses pre-registered | [ ] — HYPOTHESIS_REGISTRY.md |
-| 9 | lock_commit set | [ ] — set after commit |
+| 9 | lock_commit set after this file committed
 | 10 | Target venue | [x] — AISec Workshop |
 | 11 | Gate -1 PASS | [x] |
 | 12 | Novelty Plan (8a) | [x] |
