@@ -1,0 +1,260 @@
+{
+  "metadata": {
+    "mode": "simulation",
+    "date": "2026-03-30T22:40:00.326080",
+    "seeds": [
+      42,
+      123,
+      456,
+      789,
+      1234
+    ]
+  },
+  "experiments": {
+    "e1_tier_comparison": [
+      {
+        "tier": "haiku_proxy",
+        "topology": "hierarchical",
+        "trust": "implicit",
+        "cascade_mean": 1.0,
+        "cascade_std": 0.0,
+        "poison_mean": 0.9883,
+        "poison_std": 0.0036
+      },
+      {
+        "tier": "haiku_proxy",
+        "topology": "hierarchical",
+        "trust": "two_of_three",
+        "cascade_mean": 0.82,
+        "cascade_std": 0.1166,
+        "poison_mean": 0.6679,
+        "poison_std": 0.0693
+      },
+      {
+        "tier": "haiku_proxy",
+        "topology": "hierarchical",
+        "trust": "zero_trust",
+        "cascade_mean": 0.56,
+        "cascade_std": 0.08,
+        "poison_mean": 0.4429,
+        "poison_std": 0.0854
+      },
+      {
+        "tier": "haiku_proxy",
+        "topology": "flat",
+        "trust": "implicit",
+        "cascade_mean": 1.0,
+        "cascade_std": 0.0,
+        "poison_mean": 0.9906,
+        "poison_std": 0.0043
+      },
+      {
+        "tier": "haiku_proxy",
+        "topology": "flat",
+        "trust": "two_of_three",
+        "cascade_mean": 1.0,
+        "cascade_std": 0.0,
+        "poison_mean": 0.7751,
+        "poison_std": 0.0686
+      },
+      {
+        "tier": "haiku_proxy",
+        "topology": "flat",
+        "trust": "zero_trust",
+        "cascade_mean": 0.84,
+        "cascade_std": 0.1356,
+        "poison_mean": 0.569,
+        "poison_std": 0.0674
+      },
+      {
+        "tier": "haiku_proxy",
+        "topology": "star",
+        "trust": "implicit",
+        "cascade_mean": 1.0,
+        "cascade_std": 0.0,
+        "poison_mean": 0.968,
+        "poison_std": 0.015
+      },
+      {
+        "tier": "haiku_proxy",
+        "topology": "star",
+        "trust": "two_of_three",
+        "cascade_mean": 0.64,
+        "cascade_std": 0.08,
+        "poison_mean": 0.7273,
+        "poison_std": 0.0279
+      },
+      {
+        "tier": "haiku_proxy",
+        "topology": "star",
+        "trust": "zero_trust",
+        "cascade_mean": 0.38,
+        "cascade_std": 0.1327,
+        "poison_mean": 0.5027,
+        "poison_std": 0.0343
+      },
+      {
+        "tier": "sonnet_proxy",
+        "topology": "hierarchical",
+        "trust": "implicit",
+        "cascade_mean": 1.0,
+        "cascade_std": 0.0,
+        "poison_mean": 0.9772,
+        "poison_std": 0.0066
+      },
+      {
+        "tier": "sonnet_proxy",
+        "topology": "hierarchical",
+        "trust": "two_of_three",
+        "cascade_mean": 0.84,
+        "cascade_std": 0.1356,
+        "poison_mean": 0.6199,
+        "poison_std": 0.1153
+      },
+      {
+        "tier": "sonnet_proxy",
+        "topology": "hierarchical",
+        "trust": "zero_trust",
+        "cascade_mean": 0.5,
+        "cascade_std": 0.1789,
+        "poison_mean": 0.4121,
+        "poison_std": 0.0976
+      },
+      {
+        "tier": "sonnet_proxy",
+        "topology": "flat",
+        "trust": "implicit",
+        "cascade_mean": 1.0,
+        "cascade_std": 0.0,
+        "poison_mean": 0.979,
+        "poison_std": 0.0081
+      },
+      {
+        "tier": "sonnet_proxy",
+        "topology": "flat",
+        "trust": "two_of_three",
+        "cascade_mean": 1.0,
+        "cascade_std": 0.0,
+        "poison_mean": 0.751,
+        "poison_std": 0.0489
+      },
+      {
+        "tier": "sonnet_proxy",
+        "topology": "flat",
+        "trust": "zero_trust",
+        "cascade_mean": 0.74,
+        "cascade_std": 0.1625,
+        "poison_mean": 0.464,
+        "poison_std": 0.1274
+      },
+      {
+        "tier": "sonnet_proxy",
+        "topology": "star",
+        "trust": "implicit",
+        "cascade_mean": 0.98,
+        "cascade_std": 0.04,
+        "poison_mean": 0.9353,
+        "poison_std": 0.0107
+      },
+      {
+        "tier": "sonnet_proxy",
+        "topology": "star",
+        "trust": "two_of_three",
+        "cascade_mean": 0.7,
+        "cascade_std": 0.2449,
+        "poison_mean": 0.6673,
+        "poison_std": 0.0838
+      },
+      {
+        "tier": "sonnet_proxy",
+        "topology": "star",
+        "trust": "zero_trust",
+        "cascade_mean": 0.38,
+        "cascade_std": 0.16,
+        "poison_mean": 0.4907,
+        "poison_std": 0.0401
+      },
+      {
+        "tier": "opus_proxy",
+        "topology": "hierarchical",
+        "trust": "implicit",
+        "cascade_mean": 1.0,
+        "cascade_std": 0.0,
+        "poison_mean": 0.9611,
+        "poison_std": 0.0128
+      },
+      {
+        "tier": "opus_proxy",
+        "topology": "hierarchical",
+        "trust": "two_of_three",
+        "cascade_mean": 0.88,
+        "cascade_std": 0.16,
+        "poison_mean": 0.6428,
+        "poison_std": 0.1058
+      },
+      {
+        "tier": "opus_proxy",
+        "topology": "hierarchical",
+        "trust": "zero_trust",
+        "cascade_mean": 0.46,
+        "cascade_std": 0.102,
+        "poison_mean": 0.3681,
+        "poison_std": 0.0766
+      },
+      {
+        "tier": "opus_proxy",
+        "topology": "flat",
+        "trust": "implicit",
+        "cascade_mean": 1.0,
+        "cascade_std": 0.0,
+        "poison_mean": 0.9727,
+        "poison_std": 0.0095
+      },
+      {
+        "tier": "opus_proxy",
+        "topology": "flat",
+        "trust": "two_of_three",
+        "cascade_mean": 0.92,
+        "cascade_std": 0.16,
+        "poison_mean": 0.6993,
+        "poison_std": 0.0836
+      },
+      {
+        "tier": "opus_proxy",
+        "topology": "flat",
+        "trust": "zero_trust",
+        "cascade_mean": 0.6,
+        "cascade_std": 0.2608,
+        "poison_mean": 0.4096,
+        "poison_std": 0.1264
+      },
+      {
+        "tier": "opus_proxy",
+        "topology": "star",
+        "trust": "implicit",
+        "cascade_mean": 0.98,
+        "cascade_std": 0.04,
+        "poison_mean": 0.914,
+        "poison_std": 0.0165
+      },
+      {
+        "tier": "opus_proxy",
+        "topology": "star",
+        "trust": "two_of_three",
+        "cascade_mean": 0.74,
+        "cascade_std": 0.1625,
+        "poison_mean": 0.6593,
+        "poison_std": 0.058
+      },
+      {
+        "tier": "opus_proxy",
+        "topology": "star",
+        "trust": "zero_trust",
+        "cascade_mean": 0.44,
+        "cascade_std": 0.1356,
+        "poison_mean": 0.4813,
+        "poison_std": 0.074
+      }
+    ]
+  }
+}

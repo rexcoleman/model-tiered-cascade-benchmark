@@ -98,7 +98,8 @@ def run_real_agent_experiments():
     print()
 
     client = anthropic.Anthropic()
-    from src.scenarios import SCENARIOS
+    # Import scenarios from same directory
+    from scenarios import SCENARIOS
 
     results = {"metadata": {"mode": "real_agents", "date": datetime.utcnow().isoformat(),
                              "seeds": SEEDS, "models": ["claude-haiku-4-5-20251001", "claude-sonnet-4-6"]},

@@ -2,10 +2,15 @@
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+PROJECT_ROOT = str(Path(__file__).resolve().parent.parent)
+sys.path.insert(0, PROJECT_ROOT)
 sys.path.insert(0, str(Path.home() / "multi-agent-security"))
 
-from src.scenarios import SCENARIOS
+import importlib.util
+spec = importlib.util.spec_from_file_location("scenarios", str(Path(__file__).resolve().parent.parent / "src" / "scenarios.py"))
+scenarios_mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(scenarios_mod)
+SCENARIOS = scenarios_mod.SCENARIOS
 
 
 class TestScenarios:
@@ -43,18 +48,28 @@ class TestScenarios:
 
 
 class TestSimulationDependency:
+    def _import_mas(self):
+        """Import multi-agent-security by path to avoid src/ conflict."""
+        import importlib.util
+        mas_root = Path.home() / "multi-agent-security"
+        sys.path.insert(0, str(mas_root))
+        return mas_root
+
     def test_multi_agent_security_importable(self):
+        self._import_mas()
         from src.network import AgentNetwork
         net = AgentNetwork(n_agents=3, seed=42)
         assert len(net.agents) == 3
 
     def test_trust_models_available(self):
+        self._import_mas()
         from src.trust import create_trust_model
         for name in ["implicit", "zero_trust", "two_of_three"]:
             model = create_trust_model(name)
             assert model is not None
 
     def test_simulation_runs(self):
+        self._import_mas()
         from src.network import AgentNetwork
         from src.attacker import apply_attack
         net = AgentNetwork(n_agents=5, trust_model_name="implicit", seed=42)
