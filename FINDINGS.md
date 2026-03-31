@@ -69,6 +69,7 @@ profile: security-ml
 | H-4 | Security valley at mid-tier | Real agents: Haiku=63.3%, Sonnet=63.3% (tied). Simulation: monotonic (no valley) | **NOT SUPPORTED** — but the CLASS-SPECIFIC crossover is more interesting than a simple valley |
 | H-5 | Cascade decomposition R(m,t) ≤ C(m) × P(t) | Violated in 27/27 simulation data points. Multiplicative R² = -0.06. Additive R² = 0.992 | **REFUTED** — cascade is ADDITIVE, not multiplicative. Model + topology contribute independently |
 | H-6 | Compliance β flips sign by class | β(direct) = +0.267, β(escalation) = β(multi_turn) = -0.133, β(indirect) = 0.000 | **SUPPORTED** — compliance-competence crossover is class-dependent |
+| H-7 | Channel capacity monotonic with trust | 9/9 tier×topology combos: capacity(implicit) > capacity(2of3) > capacity(ZT) | **SUPPORTED** — trust model acts as channel noise filter, zero-trust removes 1.15-1.31× more attack bits |
 
 ---
 
@@ -188,6 +189,7 @@ Simulation predicts monotonic improvement with tier (cheaper = worse). Real agen
 | Information theory | Delegation as noisy channel, model as bandwidth | PARTIAL → REFINED — cascade rate does NOT track multiplicatively with model capacity (H-5 refuted, R² = -0.06). The ADDITIVE decomposition (R² = 0.992) means model capability adds a fixed offset to cascade risk regardless of topology — analogous to additive noise, not multiplicative bandwidth. Different attack classes use different "channels" with different capacity curves (class-dependent β). |
 | Controllability (FP-01/05/12/15) | Model tier affects attacker controllability | SUPPORTED WITH NUANCE + FORMALIZED — attacker controllability is attack-class-dependent. C(m, class) = α(class) + β(class) × capability(m). Direct injection controllability INCREASES with capability (β = +0.267). Capability escalation controllability DECREASES (β = -0.133). Extends controllability principle to 4th domain with class-dependent modifier. Additive decomposition means controllability optimization is separable by dimension. |
 | Additive decomposition (new) | Cascade risk decomposes additively: R = μ + α(model) + β(topology) | [DEMONSTRATED] on 27 simulation data points (R² = 0.992). Imports from ANOVA/linear models — the contribution of each factor is independent, no interaction term needed. Practical consequence: model selection and topology selection can be optimized independently. |
+| Shannon channel capacity (new) | Delegation cascade as information-theoretic channel with effective capacity = -log₂(1 - poison_rate) bits/hop | [DEMONSTRATED] H-7 supported (9/9): capacity decreases monotonically with trust strength. Zero-trust filters 1.15-1.31× more attack bits than two-of-three. α(m) model effects correlate 0.9996 with base vulnerability proxy. Channel is CLASS-DEPENDENT — Δ_capacity(Sonnet-Haiku) = +0.585 bits/hop for direct injection, -1.584 bits/hop for capability escalation. No single capacity number per model. |
 
 ---
 
