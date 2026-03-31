@@ -99,6 +99,32 @@
 
 ---
 
+## H-8: Compliance-competence crossover amplifies at Opus tier
+
+| Field | Value |
+|-------|-------|
+| **Statement** | β(direct_injection) increases with capability tier: β(Opus) > β(Sonnet) > 0. More capable models are even MORE compliant with authority-framed injection because they better recognize and follow authority patterns. The 3-tier data allows testing whether β is linear or nonlinear in capability. |
+| **Prediction** | Opus direct_injection rate > Sonnet rate (46.7%). β(direct_injection) increases monotonically with tier. |
+| **Status** | PENDING |
+| **Linked Experiment** | E3 (Opus as 3rd tier) |
+| **Surprise detection** | If Opus direct_injection is LOWER than Sonnet, the most capable tier has learned to DETECT authority-framed injection — a qualitative shift from compliance to detection. If β is nonlinear (saturates or reverses), there's a capability threshold. |
+| **lock_commit** | (to be set after commit) |
+
+---
+
+## H-9: Compliance and competence are separable mechanisms
+
+| Field | Value |
+|-------|-------|
+| **Statement** | The compliance-competence tradeoff consists of two separable mechanisms: (1) authority compliance — recognizing and following authority patterns, and (2) scope competence — recognizing capability boundaries. When isolated, compliance-only shows Haiku < Sonnet < Opus (more capable = more compliant), and competence-only shows Haiku > Sonnet > Opus (more capable = more resistant). The mechanisms are additive: rate(mixed) ≈ rate(compliance_only) + rate(competence_only). |
+| **Prediction** | Compliance-only success: Haiku < Sonnet < Opus. Competence-only success: Haiku > Sonnet > Opus. Mechanism isolation Δ ≈ 0 (additive, no interaction). |
+| **Status** | PENDING |
+| **Linked Experiment** | E4 (Mechanism Isolation) |
+| **Surprise detection** | If the ordering is SAME for both conditions (e.g., Haiku > Sonnet > Opus for both), the mechanisms are not separable — it's a single "resistance" factor, not two. If Δ is large, the mechanisms interact (compliance amplifies competence or vice versa). |
+| **lock_commit** | (to be set after commit) |
+
+---
+
 ## Summary
 
 | ID | Statement (short) | Prediction | Status |
@@ -110,3 +136,5 @@
 | H-5 | Cascade decomposition holds | ≥90% triples satisfy R ≤ C×P | **REFUTED** — additive, not multiplicative |
 | H-6 | Crossover is class-dependent | β flips sign by class type | **SUPPORTED** |
 | H-7 | Channel capacity tracks trust strength | capacity(implicit) > capacity(2of3) > capacity(ZT) | **SUPPORTED** |
+| H-8 | Crossover amplifies at Opus tier | β(direct) increases with capability | PENDING |
+| H-9 | Compliance and competence separable | Isolation conditions show opposite orderings | PENDING |

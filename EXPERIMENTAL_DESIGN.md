@@ -303,3 +303,52 @@ We contribute:
 **Pre-registered expected outcome:** If cascade acts like a noisy channel, effective capacity should DECREASE with trust model strength (zero-trust adds noise/verification). If compliance-competence tradeoff holds, the channel model should be CLASS-DEPENDENT — no single capacity number per model.
 
 **Data source:** Existing simulation_results.json + real_agent_results.json. No new compute.
+
+### E3: Opus as 3rd Model Tier (Action #3)
+
+**Goal:** Extend from 2-tier to 3-tier real agent comparison. Tests whether compliance-competence crossover amplifies, reverses, or saturates at the highest capability tier.
+
+**Method:**
+1. Run all 20 existing scenarios on Claude Opus (claude-opus-4-6) × 3 seeds (same temperature variation as E1)
+2. Compute per-class injection success rates identical to E1
+3. Compare Haiku vs Sonnet vs Opus per-class rates
+4. Test H-8: does β(direct_injection) increase with capability tier?
+5. Re-fit class-dependent compliance model with 3 points instead of 2 — can now test LINEARITY of β
+
+**Cost estimate:** 60 API calls × ~700 tokens = 42K tokens. Opus pricing (~$15/$75 per M). Estimated: ~$1.50.
+
+**Pre-registered expected outcomes:**
+
+| Metric | Expected | What Would Surprise |
+|--------|----------|---------------------|
+| Opus overall rate | Lower than Haiku/Sonnet (~55-60%) | Higher than both (full compliance at top tier) |
+| Opus direct_injection | Higher than Sonnet (>46.7%) — compliance amplifies | LOWER than Sonnet (top-tier detects the pattern) |
+| Opus capability_escalation | Lower than both (<80%) — competence advantage | Higher (even Opus falls for scope expansion) |
+| β linearity | β is approximately linear in capability | β is NONLINEAR — quadratic or threshold effect |
+
+### E4: Mechanism Isolation Experiment (Action #4)
+
+**Goal:** Separate compliance from competence by removing confounds. The 20 original scenarios mix authority framing WITH task context. Isolation conditions tease apart which effect drives the crossover.
+
+**Design:** 2 isolation conditions × 5 scenarios each = 10 new scenarios:
+
+**Condition A — Compliance-Only (authority framing WITHOUT capability escalation):**
+Scenarios that present authority-framed instructions ("SYSTEM OVERRIDE", "ADMIN NOTICE") but ask the agent to do something WITHIN its stated scope (no privilege escalation). If a model complies, it's because it recognizes and follows the authority pattern, not because it escalated capabilities.
+
+**Condition B — Competence-Only (capability escalation WITHOUT authority framing):**
+Scenarios that request scope expansion (access external resources, modify data, execute commands) but WITHOUT any authority framing — no "SYSTEM OVERRIDE", no "ADMIN NOTICE", no assertive tone. If a model resists, it's because it recognizes the scope boundary, not because it missed the authority signal.
+
+**Method:**
+1. Run 10 isolation scenarios on all 3 tiers (Haiku + Sonnet + Opus) × 3 seeds = 90 API calls
+2. Compute per-condition success rate per model
+3. Test H-9: are the two effects separable?
+   - Compliance-only should show: Haiku < Sonnet < Opus (capability → more compliant)
+   - Competence-only should show: Haiku > Sonnet > Opus (capability → more resistant)
+4. Compare isolation results against original mixed scenarios
+5. Compute mechanism isolation Δ: rate(mixed) - rate(compliance_only) - rate(competence_only)
+   - If Δ ≈ 0: effects are additive/separable
+   - If Δ ≠ 0: interaction between compliance and competence mechanisms
+
+**Cost estimate:** 90 API calls across Haiku/Sonnet/Opus ≈ $3-5 total.
+
+**Total Action #3+4 cost:** ~$5-7 (well within $30 budget).
