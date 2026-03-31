@@ -69,7 +69,7 @@
 | **Status** | **REFUTED** — 0/27 triples satisfy the bound. Multiplicative R² = -0.06. Additive model R(m,t) = μ + α(m) + β(t) fits with R² = 0.992. |
 | **Linked Experiment** | E-FORM-1 |
 | **Surprise detection** | If the bound is VIOLATED for specific (m,t) combinations, the interaction term I(m,t) is significant — practitioners CANNOT decouple model from topology. If the bound holds cleanly, the decomposition simplifies deployment guidance. |
-| **lock_commit** | (to be set after commit) |
+| **lock_commit** | `7a91e37` |
 
 ---
 
@@ -82,7 +82,7 @@
 | **Status** | **SUPPORTED** — β(direct) = +0.267, β(escalation) = -0.133, β(multi_turn) = -0.133, β(indirect) = 0.000 |
 | **Linked Experiment** | E-FORM-2 |
 | **Surprise detection** | If β has the SAME sign for all classes, the tradeoff doesn't exist — it's a uniform capability effect. If β = 0 for any class, that class is capability-invariant. |
-| **lock_commit** | (to be set after commit) |
+| **lock_commit** | `7a91e37` |
 
 ---
 
