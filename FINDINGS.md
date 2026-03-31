@@ -220,10 +220,13 @@ Compliance-only ordering: Haiku 33.3%, Sonnet 13.3%, Opus 33.3%. Sonnet is the m
 
 | Artifact | Install Method | Status |
 |----------|---------------|--------|
+| **cascade-bench CLI** | `pip install -e .` → `cascade-bench score --model <id>` | SHIPPED |
 | 20-scenario benchmark dataset | GitHub JSON | SHIPPED |
+| 10 mechanism isolation scenarios | src/isolation_scenarios.py | SHIPPED |
 | reproduce.sh | bash reproduce.sh | SHIPPED |
 | Comparison table | Copy from FINDINGS | SHIPPED |
-| 20 injection scenarios | src/scenarios.py | SHIPPED |
+| 20 injection scenarios + 10 isolation | src/scenarios.py, src/isolation_scenarios.py | SHIPPED |
+| Formalization scripts | scripts/formalize_conjecture.py, scripts/shannon_capacity.py | SHIPPED |
 
 **Real-world validation:** Real Claude agents (Haiku + Sonnet) via Anthropic API. Not simulation.
 

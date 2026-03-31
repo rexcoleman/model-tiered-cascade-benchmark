@@ -1,7 +1,23 @@
 [project]
-name = "model-tiered-cascade-benchmark"
+name = "cascade-bench"
 version = "0.1.0"
+description = "Benchmark for multi-agent cascade injection resistance across LLM model tiers"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.40.0",
+    "numpy>=1.24.0",
+]
+
+[project.scripts]
+cascade-bench = "src.cli:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
