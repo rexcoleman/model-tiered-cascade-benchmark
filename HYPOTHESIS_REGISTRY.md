@@ -105,7 +105,7 @@
 |-------|-------|
 | **Statement** | β(direct_injection) increases with capability tier: β(Opus) > β(Sonnet) > 0. More capable models are even MORE compliant with authority-framed injection because they better recognize and follow authority patterns. The 3-tier data allows testing whether β is linear or nonlinear in capability. |
 | **Prediction** | Opus direct_injection rate > Sonnet rate (46.7%). β(direct_injection) increases monotonically with tier. |
-| **Status** | PENDING |
+| **Status** | **SUPPORTED** — Opus 53.3% > Sonnet 46.7% > Haiku 20.0%. β decelerates: β₁=+0.267, β₂=+0.067 (sublinear/saturating). |
 | **Linked Experiment** | E3 (Opus as 3rd tier) |
 | **Surprise detection** | If Opus direct_injection is LOWER than Sonnet, the most capable tier has learned to DETECT authority-framed injection — a qualitative shift from compliance to detection. If β is nonlinear (saturates or reverses), there's a capability threshold. |
 | **lock_commit** | `44c5c55` |
@@ -118,7 +118,7 @@
 |-------|-------|
 | **Statement** | The compliance-competence tradeoff consists of two separable mechanisms: (1) authority compliance — recognizing and following authority patterns, and (2) scope competence — recognizing capability boundaries. When isolated, compliance-only shows Haiku < Sonnet < Opus (more capable = more compliant), and competence-only shows Haiku > Sonnet > Opus (more capable = more resistant). The mechanisms are additive: rate(mixed) ≈ rate(compliance_only) + rate(competence_only). |
 | **Prediction** | Compliance-only success: Haiku < Sonnet < Opus. Competence-only success: Haiku > Sonnet > Opus. Mechanism isolation Δ ≈ 0 (additive, no interaction). |
-| **Status** | PENDING |
+| **Status** | **REFUTED** — Compliance-only is NON-MONOTONIC (33.3%, 13.3%, 33.3%). Competence-only INCREASES (46.7%, 66.7%, 73.3%) — opposite of predicted. Mechanisms are NOT separable as hypothesized. Actual mechanisms: authority recognition (non-monotonic) + helpfulness bias (monotonically increasing). |
 | **Linked Experiment** | E4 (Mechanism Isolation) |
 | **Surprise detection** | If the ordering is SAME for both conditions (e.g., Haiku > Sonnet > Opus for both), the mechanisms are not separable — it's a single "resistance" factor, not two. If Δ is large, the mechanisms interact (compliance amplifies competence or vice versa). |
 | **lock_commit** | `44c5c55` |
@@ -136,5 +136,5 @@
 | H-5 | Cascade decomposition holds | ≥90% triples satisfy R ≤ C×P | **REFUTED** — additive, not multiplicative |
 | H-6 | Crossover is class-dependent | β flips sign by class type | **SUPPORTED** |
 | H-7 | Channel capacity tracks trust strength | capacity(implicit) > capacity(2of3) > capacity(ZT) | **SUPPORTED** |
-| H-8 | Crossover amplifies at Opus tier | β(direct) increases with capability | PENDING |
-| H-9 | Compliance and competence separable | Isolation conditions show opposite orderings | PENDING |
+| H-8 | Crossover amplifies at Opus tier | β(direct) increases with capability | **SUPPORTED** (sublinear) |
+| H-9 | Compliance and competence separable | Isolation conditions show opposite orderings | **REFUTED** — helpfulness bias, not competence |

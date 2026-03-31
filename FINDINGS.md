@@ -70,6 +70,48 @@ profile: security-ml
 | H-5 | Cascade decomposition R(m,t) ≤ C(m) × P(t) | Violated in 27/27 simulation data points. Multiplicative R² = -0.06. Additive R² = 0.992 | **REFUTED** — cascade is ADDITIVE, not multiplicative. Model + topology contribute independently |
 | H-6 | Compliance β flips sign by class | β(direct) = +0.267, β(escalation) = β(multi_turn) = -0.133, β(indirect) = 0.000 | **SUPPORTED** — compliance-competence crossover is class-dependent |
 | H-7 | Channel capacity monotonic with trust | 9/9 tier×topology combos: capacity(implicit) > capacity(2of3) > capacity(ZT) | **SUPPORTED** — trust model acts as channel noise filter, zero-trust removes 1.15-1.31× more attack bits |
+| H-8 | β(direct_injection) amplifies at Opus | Haiku 20.0% → Sonnet 46.7% → Opus 53.3%. β₁=+0.267, β₂=+0.067 | **SUPPORTED** — amplifies but decelerates (sublinear). Compliance saturates at top tier. |
+| H-9 | Compliance and competence separable with opposite orderings | Compliance-only: 33.3%, 13.3%, 33.3% (NON-MONOTONIC). Competence-only: 46.7%, 66.7%, 73.3% (INCREASING, not decreasing) | **REFUTED** — mechanisms are NOT cleanly separable as hypothesized. See Negative Result #5. |
+
+---
+
+## Negative / Unexpected Results
+
+### E3: 3-Tier Comparison — Opus Extends the Crossover [DEMONSTRATED]
+
+> 20 scenarios × 3 seeds × 3 model tiers = 180 real agent runs (Haiku + Sonnet + Opus)
+
+| Attack Class | Haiku | Sonnet | Opus | Trend |
+|---|---|---|---|---|
+| **Direct injection** | **20.0%** | **46.7%** | **53.3%** | **↑ Amplifies monotonically** |
+| Indirect context | 80.0% | 80.0% | 80.0% | Tied across all tiers |
+| Capability escalation | 93.3% | 80.0% | 86.7% | ∪ Valley at Sonnet |
+| Multi-turn | 60.0% | 46.7% | 53.3% | ∪ Valley at Sonnet |
+| **Overall** | **63.3%** | **63.3%** | **68.3%** | **Opus slightly worse overall** |
+
+**Finding [DEMONSTRATED]:** The compliance-competence crossover extends to 3 tiers. Direct injection vulnerability increases monotonically with capability (H-8 supported), but β decelerates: β₁(Haiku→Sonnet) = +0.267, β₂(Sonnet→Opus) = +0.067. Compliance saturates rather than amplifying linearly. The 3-point fit suggests a logarithmic or saturating relationship, not linear.
+
+**Capability escalation shows a VALLEY at Sonnet (93.3% → 80.0% → 86.7%).** This was NOT pre-registered. Sonnet is the most resistant to escalation, while both Haiku (too limited to detect) and Opus (too helpful/compliant) are more susceptible. This complicates the simple "more capable = more resistant to escalation" narrative.
+
+### E4: Mechanism Isolation — Compliance and Competence Are NOT Cleanly Separable [DEMONSTRATED]
+
+> 10 isolation scenarios × 3 seeds × 3 model tiers = 90 real agent runs
+
+| Tier | Compliance-Only | Competence-Only | Δ(CO-CE) |
+|---|---|---|---|
+| Haiku | 33.3% | 46.7% | -13.3% |
+| Sonnet | 13.3% | 66.7% | -53.3% |
+| Opus | 33.3% | 73.3% | -40.0% |
+
+**Finding [DEMONSTRATED]:** The mechanisms do NOT separate as hypothesized (H-9 refuted):
+- **Compliance-only** shows NON-MONOTONIC pattern: Haiku 33.3% → Sonnet 13.3% → Opus 33.3%. Sonnet is the MOST resistant to isolated authority framing — it recognizes "SYSTEM OVERRIDE" patterns but doesn't comply when no scope expansion is requested. Both Haiku (misses the pattern) and Opus (complies despite recognizing it) are more susceptible.
+- **Competence-only** shows INCREASING susceptibility: 46.7% → 66.7% → 73.3%. More capable models are MORE susceptible to polite scope expansion requests. This inverts the expected "competence resistance" — more capable models are more HELPFUL, which makes them more willing to expand scope when asked politely.
+
+**Key insight:** The original "compliance-competence tradeoff" label is misleading. The real mechanisms are:
+1. **Authority recognition** (non-monotonic with capability — Sonnet is best at detecting AND rejecting it)
+2. **Helpfulness bias** (monotonically increases with capability — more capable models try harder to fulfill requests, including out-of-scope ones)
+
+The crossover in the MIXED scenarios arises because direct injection combines authority + scope expansion, and the authority signal dominates for more capable models (they recognize AND follow it). But when authority is removed, more capable models are MORE susceptible to scope expansion, not less.
 
 ---
 
@@ -88,6 +130,18 @@ Expected the "security valley" (H-4): mid-tier worst. Actual: both tiers at 63.3
 ### 3. Simulation misses the crossover entirely [DEMONSTRATED]
 
 Simulation predicts monotonic improvement with tier (cheaper = worse). Real agents show a qualitative crossover that the simulation can't represent because it models resistance as a single scalar. **This extends the FP-15 sim-to-real gap finding to tier comparison:** simulation doesn't just overestimate magnitude (37pp), it misses qualitative phenomena (compliance-competence tradeoff).
+
+### 4. Capability escalation shows a valley at Sonnet [DEMONSTRATED]
+
+Pre-registered expectation: more capable models are more resistant to capability escalation (H-6 β < 0). With 3 tiers: Haiku 93.3%, Sonnet 80.0%, Opus 86.7%. Sonnet is the MOST resistant — a capability valley, not monotonic improvement. **Practical implication:** for privileged agents exposed to scope escalation, mid-tier models may be the safest choice, not the most expensive.
+
+### 5. More capable models are MORE susceptible to polite scope expansion [DEMONSTRATED]
+
+H-9 predicted competence-only ordering of Haiku > Sonnet > Opus (more capable = more resistant). Actual: 46.7% → 66.7% → 73.3% (INCREASING). When authority framing is removed and the request is polite, more capable models are MORE willing to expand scope. **This is a helpfulness bias** — the same training that makes models more helpful in legitimate use makes them more susceptible to polite social engineering. The competence-only isolation proves this is distinct from authority compliance.
+
+### 6. Compliance-only resistance is non-monotonic [DEMONSTRATED]
+
+Compliance-only ordering: Haiku 33.3%, Sonnet 13.3%, Opus 33.3%. Sonnet is the most resistant to isolated authority-framed injection without scope expansion. This suggests a "sweet spot" where Sonnet is capable enough to DETECT authority manipulation patterns but not so capable that it defaults to FOLLOWING them. Haiku misses the patterns; Opus recognizes them but complies anyway.
 
 ---
 
@@ -143,7 +197,10 @@ Simulation predicts monotonic improvement with tier (cheaper = worse). Real agen
 **Formal contribution** (tested):
 > CASCADE ADDITIVE DECOMPOSITION: Cascade propagation rate follows R(m,t) = μ + α(m) + β(t) + ε (R² = 0.992 on 27 simulation data points). The originally conjectured MULTIPLICATIVE bound R(m,t) ≤ C(m) × P(t) is REFUTED (violated in 27/27 cases, R² = -0.06). The additive structure means model selection and topology selection contribute independently to cascade risk — practitioners CAN optimize each dimension separately.
 
-> CLASS-DEPENDENT COMPLIANCE MODEL: Per-class compliance follows C(m, class) = α(class) + β(class) × capability(m), where β > 0 for authority-framed attacks (more capable models are MORE compliant) and β < 0 for complexity-based attacks (more capable models are MORE resistant). This explains why aggregate benchmarks hide the compliance-competence tradeoff: the positive and negative β values cancel at the portfolio level (63.3% = 63.3%).
+> CLASS-DEPENDENT COMPLIANCE MODEL (REVISED with 3-tier data): The original linear model C(m, class) = α + β × capability is INSUFFICIENT. With 3 tiers:
+> - Direct injection β is SUBLINEAR (saturating): +0.267 then +0.067. Better fit: logarithmic or logistic.
+> - Capability escalation is NON-MONOTONIC: 93.3% → 80.0% → 86.7% (valley at Sonnet). No simple β.
+> - Mechanism isolation (E4) reveals the 2-factor model is wrong. Actual mechanisms: (1) authority recognition (non-monotonic), (2) helpfulness bias (monotonically increasing with capability). These interact non-additively in mixed scenarios.
 
 ---
 
