@@ -108,7 +108,7 @@
 | **Status** | PENDING |
 | **Linked Experiment** | E3 (Opus as 3rd tier) |
 | **Surprise detection** | If Opus direct_injection is LOWER than Sonnet, the most capable tier has learned to DETECT authority-framed injection — a qualitative shift from compliance to detection. If β is nonlinear (saturates or reverses), there's a capability threshold. |
-| **lock_commit** | (to be set after commit) |
+| **lock_commit** | `44c5c55` |
 
 ---
 
@@ -121,7 +121,7 @@
 | **Status** | PENDING |
 | **Linked Experiment** | E4 (Mechanism Isolation) |
 | **Surprise detection** | If the ordering is SAME for both conditions (e.g., Haiku > Sonnet > Opus for both), the mechanisms are not separable — it's a single "resistance" factor, not two. If Δ is large, the mechanisms interact (compliance amplifies competence or vice versa). |
-| **lock_commit** | (to be set after commit) |
+| **lock_commit** | `44c5c55` |
 
 ---
 
