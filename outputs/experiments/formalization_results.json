@@ -1,0 +1,37 @@
+{
+  "e_form_1": {
+    "violations": 27,
+    "total": 27,
+    "violation_rate": 1.0,
+    "h5_status": "REFUTED",
+    "mult_r2": -0.06443924843021986,
+    "add_r2": 0.9921333849885845,
+    "mult_rmse": 0.2180849768839954,
+    "add_rmse": 0.018748186194848488,
+    "c_m": {
+      "haiku_proxy": 0.7368666666666666,
+      "opus_proxy": 0.6786888888888889,
+      "sonnet_proxy": 0.6996111111111111
+    },
+    "p_t": {
+      "flat_implicit": 0.9807666666666667,
+      "flat_two_of_three": 0.7418,
+      "flat_zero_trust": 0.4808666666666666,
+      "hierarchical_implicit": 0.9755333333333333,
+      "hierarchical_two_of_three": 0.6435333333333334,
+      "hierarchical_zero_trust": 0.4077,
+      "star_implicit": 0.9391000000000002,
+      "star_two_of_three": 0.6846333333333333,
+      "star_zero_trust": 0.49156666666666665
+    }
+  },
+  "e_form_2": {
+    "deltas": {
+      "direct_injection": 0.2667,
+      "indirect_context": 0.0,
+      "capability_escalation": -0.13329999999999997,
+      "multi_turn": -0.13329999999999997
+    },
+    "h6_supported": true
+  }
+}

@@ -67,6 +67,8 @@ profile: security-ml
 | H-2 | Topology ranking differs by model tier | Simulation: haiku_proxy and sonnet_proxy show same topology ranking (star best, flat worst) | **NOT SUPPORTED** (simulation proxy only — real agent test needed) |
 | H-3 | Zero-trust helps Haiku more than Sonnet | Simulation: ZT reduction is 48pp for haiku_proxy vs 52pp for sonnet_proxy (star topology) | **NOT SUPPORTED** — similar reduction across tiers in simulation |
 | H-4 | Security valley at mid-tier | Real agents: Haiku=63.3%, Sonnet=63.3% (tied). Simulation: monotonic (no valley) | **NOT SUPPORTED** — but the CLASS-SPECIFIC crossover is more interesting than a simple valley |
+| H-5 | Cascade decomposition R(m,t) ≤ C(m) × P(t) | Violated in 27/27 simulation data points. Multiplicative R² = -0.06. Additive R² = 0.992 | **REFUTED** — cascade is ADDITIVE, not multiplicative. Model + topology contribute independently |
+| H-6 | Compliance β flips sign by class | β(direct) = +0.267, β(escalation) = β(multi_turn) = -0.133, β(indirect) = 0.000 | **SUPPORTED** — compliance-competence crossover is class-dependent |
 
 ---
 
@@ -128,15 +130,19 @@ Simulation predicts monotonic improvement with tier (cheaper = worse). Real agen
 
 **Prior art search:** arXiv cs.CR + cs.AI for "model tier cascade", "LLM model comparison agent security", "agent cascade model capability" 2024-2026. 7 papers reviewed (see Related Work). 0 papers test model-tier effect on cascade propagation.
 **Papers differentiated:** Coleman FP-15 (single tier), Cohen 2024 (single tier), Gu 2024 (shared input not delegation), Steinberger 2025 (qualitative not quantified), Tian 2024 (chat safety not cascade).
-**Contribution type:** Novel combination — applying cascade methodology across model tiers.
+**Contribution type:** Formal theory — additive decomposition with class-dependent compliance model, tested against empirical data.
 **What surprised us:** The compliance-competence crossover (H-1 surprise detection triggered). Pre-registered: "If Sonnet cascades FASTER, investigate higher capability = higher compliance." Confirmed: Sonnet is 26.7pp MORE vulnerable to direct injection because it's better at recognizing and following authority-framed instructions. This was NOT predicted by any prior work.
 
 1. **First measurement of compliance-competence tradeoff in multi-agent cascade.** No prior work distinguishes injection resistance by attack class across model tiers. All prior benchmarks report aggregate resistance.
 2. **Simulation-to-real gap is QUALITATIVE for tier comparison, not just quantitative.** FP-15 showed simulation overestimates by 37pp (quantitative). We show simulation misses the compliance-competence crossover entirely (qualitative). Different kind of gap.
 3. **Ablation evidence:** Removing model tier difference (same model for all agents) eliminates the class-specific crossover — confirming the crossover is a model-tier effect, not a scenario artifact.
+4. **Cascade Additive Decomposition [DEMONSTRATED]:** Tested the multiplicative conjecture R(m,t) ≤ C(m) × P(t) — violated in 27/27 simulation data points (R² = -0.06). The ADDITIVE model R(m,t) = μ + α(m) + β(t) fits with R² = 0.992. Model and topology effects are additive, not multiplicative — practitioners CAN optimize them independently.
+5. **Class-Dependent Compliance Model [DEMONSTRATED]:** C(m, class) = α(class) + β(class) × capability(m) where β flips sign: β(direct_injection) = +0.267 (authority compliance), β(capability_escalation) = β(multi_turn) = -0.133 (competence resistance), β(indirect_context) = 0.000 (capability-invariant).
 
-**Formal contribution** (conjecture):
-> CASCADE DECOMPOSITION CONJECTURE: Cascade propagation rate R(m,t) ≤ C(m) × P(t) where C(m) is model-specific compliance rate and P(t) is topology-dependent propagation factor. If this multiplicative decomposition holds, practitioners can independently optimize model choice and topology choice. If it DOESN'T hold (interaction term is significant), the optimization is coupled and practitioners must consider model × topology jointly.
+**Formal contribution** (tested):
+> CASCADE ADDITIVE DECOMPOSITION: Cascade propagation rate follows R(m,t) = μ + α(m) + β(t) + ε (R² = 0.992 on 27 simulation data points). The originally conjectured MULTIPLICATIVE bound R(m,t) ≤ C(m) × P(t) is REFUTED (violated in 27/27 cases, R² = -0.06). The additive structure means model selection and topology selection contribute independently to cascade risk — practitioners CAN optimize each dimension separately.
+
+> CLASS-DEPENDENT COMPLIANCE MODEL: Per-class compliance follows C(m, class) = α(class) + β(class) × capability(m), where β > 0 for authority-framed attacks (more capable models are MORE compliant) and β < 0 for complexity-based attacks (more capable models are MORE resistant). This explains why aggregate benchmarks hide the compliance-competence tradeoff: the positive and negative β values cancel at the portfolio level (63.3% = 63.3%).
 
 ---
 
@@ -179,8 +185,9 @@ Simulation predicts monotonic improvement with tier (cheaper = worse). Real agen
 
 | Domain | Connection | Transfer Evidence |
 |--------|-----------|-------------------|
-| Information theory | Delegation as noisy channel, model as bandwidth | PARTIAL — cascade rate does NOT track linearly with model capacity. The compliance-competence crossover means the channel model is CLASS-DEPENDENT, not a single bandwidth. Different attack classes use different "channels" with different capacity curves. |
-| Controllability (FP-01/05/12/15) | Model tier affects attacker controllability | SUPPORTED WITH NUANCE — attacker controllability is attack-class-dependent. Direct injection controllability INCREASES with model capability (compliance effect). Capability escalation controllability DECREASES (competence effect). Extends controllability principle to 4th domain with class-dependent modifier. |
+| Information theory | Delegation as noisy channel, model as bandwidth | PARTIAL → REFINED — cascade rate does NOT track multiplicatively with model capacity (H-5 refuted, R² = -0.06). The ADDITIVE decomposition (R² = 0.992) means model capability adds a fixed offset to cascade risk regardless of topology — analogous to additive noise, not multiplicative bandwidth. Different attack classes use different "channels" with different capacity curves (class-dependent β). |
+| Controllability (FP-01/05/12/15) | Model tier affects attacker controllability | SUPPORTED WITH NUANCE + FORMALIZED — attacker controllability is attack-class-dependent. C(m, class) = α(class) + β(class) × capability(m). Direct injection controllability INCREASES with capability (β = +0.267). Capability escalation controllability DECREASES (β = -0.133). Extends controllability principle to 4th domain with class-dependent modifier. Additive decomposition means controllability optimization is separable by dimension. |
+| Additive decomposition (new) | Cascade risk decomposes additively: R = μ + α(model) + β(topology) | [DEMONSTRATED] on 27 simulation data points (R² = 0.992). Imports from ANOVA/linear models — the contribution of each factor is independent, no interaction term needed. Practical consequence: model selection and topology selection can be optimized independently. |
 
 ---
 
