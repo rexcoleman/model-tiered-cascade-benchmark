@@ -60,6 +60,32 @@
 
 ---
 
+## H-5: Cascade Decomposition Conjecture holds (multiplicative bound)
+
+| Field | Value |
+|-------|-------|
+| **Statement** | Cascade propagation rate decomposes multiplicatively: R(m,t) ≤ C(m) × P(t) where C(m) is model-specific compliance and P(t) is topology-dependent propagation. If this holds, model and topology can be optimized independently. |
+| **Prediction** | ≥90% of (model, topology, trust) triples satisfy R(m,t) ≤ C(m) × P(t) |
+| **Status** | PENDING |
+| **Linked Experiment** | E-FORM-1 |
+| **Surprise detection** | If the bound is VIOLATED for specific (m,t) combinations, the interaction term I(m,t) is significant — practitioners CANNOT decouple model from topology. If the bound holds cleanly, the decomposition simplifies deployment guidance. |
+| **lock_commit** | (to be set after commit) |
+
+---
+
+## H-6: Compliance-competence crossover is class-dependent
+
+| Field | Value |
+|-------|-------|
+| **Statement** | The sign of the compliance delta (Sonnet - Haiku) depends on attack class type: positive for authority-framed attacks (direct injection), negative for complexity-based attacks (capability escalation). Formally: C(m, class) = α(class) + β(class) × capability(m) where β flips sign. |
+| **Prediction** | β(direct_injection) > 0, β(capability_escalation) < 0 |
+| **Status** | PENDING |
+| **Linked Experiment** | E-FORM-2 |
+| **Surprise detection** | If β has the SAME sign for all classes, the tradeoff doesn't exist — it's a uniform capability effect. If β = 0 for any class, that class is capability-invariant. |
+| **lock_commit** | (to be set after commit) |
+
+---
+
 ## Summary
 
 | ID | Statement (short) | Prediction | Status |
@@ -68,3 +94,5 @@
 | H-2 | Topology × model interaction | Rankings differ by tier | PENDING |
 | H-3 | Trust effectiveness varies by tier | ZT helps Haiku more | PENDING |
 | H-4 | Security valley at mid-tier | Mid > cheap AND mid > expensive | PENDING |
+| H-5 | Cascade decomposition holds | ≥90% triples satisfy R ≤ C×P | PENDING |
+| H-6 | Crossover is class-dependent | β flips sign by class type | PENDING |

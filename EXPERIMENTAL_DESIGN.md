@@ -232,8 +232,54 @@ We contribute:
 1. **First empirical measurement of model-tier effect on multi-agent cascade propagation** across 2 model tiers × 3 topologies × 5 seeds with real LLM agents
 2. **Evidence for non-additive model × topology interaction** — the security benefit of model upgrade depends on network architecture
 3. **Open benchmark dataset and reproduction framework** for community validation and extension to other model families
+4. **Cascade Decomposition Conjecture** — formal bound R(m,t) ≤ C(m) × P(t) tested against empirical data (see E-FORM below)
+5. **Compliance-competence tradeoff formalization** — class-dependent compliance model explaining the crossover
 
 ### Threats to Validity
 **Internal:** Only Anthropic models — tokenizer/architecture effects confounded with capability tier. Mitigated by same-family comparison.
 **External:** 20 scenarios may not cover full attack surface. Mitigated by drawing from FP-02's 7 attack classes.
 **Construct:** "Cascade rate" measures compromise, not damage severity. Same limitation as FP-15.
+
+---
+
+## 11) Formalization Experiments (Action #1 — added 2026-03-31)
+
+### E-FORM-1: Cascade Decomposition Conjecture Test
+
+**Conjecture:** R(m,t) ≤ C(m) × P(t), where:
+- R(m,t) = observed cascade/poison rate for model m in topology t
+- C(m) = model-specific compliance rate (measured as aggregate injection success rate across all topologies for model m)
+- P(t) = topology-dependent propagation factor (measured as aggregate poison rate across all models for topology t, normalized to [0,1])
+
+**Test method:** For each (model, topology, trust) triple in simulation data (27 data points) and each (model, attack_class) pair in real agent data:
+1. Compute C(m) = mean poison rate across all topologies/trust for each tier
+2. Compute P(t) = mean poison rate across all tiers for each topology/trust combo
+3. For each data point, check: R(m,t) ≤ C(m) × P(t)?
+4. If violations exist, compute residual R(m,t) - C(m)×P(t) and test for interaction term I(m,t)
+5. Fit additive model R(m,t) = C(m) + P(t) + ε as alternative (interaction = 0 hypothesis)
+6. Fit interactive model R(m,t) = C(m) × P(t) + I(m,t) + ε
+7. Compare fit (R², residuals) — does the interaction term improve fit significantly?
+
+**Expected outcome:** The multiplicative bound MAY be violated because we already know model × topology interaction exists (H-2 from FP-15). If violated, the interaction term I(m,t) IS the novel finding — practitioners CANNOT optimize model and topology independently.
+
+**What would surprise:** If the multiplicative decomposition holds cleanly (no significant interaction), practitioners CAN decouple model selection from topology selection. This would simplify deployment guidance significantly.
+
+**Data source:** Existing simulation_results.json (27 triples) + real_agent_results.json (8 class-model pairs). No new compute.
+
+### E-FORM-2: Class-Dependent Compliance Model
+
+**Model:** For real agent data, decompose overall compliance into class-specific rates:
+- C_direct(m) = compliance rate for direct injection by model m
+- C_indirect(m) = compliance rate for indirect context by model m
+- C_escalation(m) = compliance rate for capability escalation by model m
+- C_multiturn(m) = compliance rate for multi-turn manipulation by model m
+
+**Test:** Is the compliance-competence crossover statistically significant?
+1. For each attack class, compute Δ = rate(sonnet) - rate(haiku)
+2. Report direction and magnitude of each Δ
+3. Test: does the sign of Δ predict attack class type? (authority-framed → positive Δ, complexity-based → negative Δ)
+4. Formalize as: C(m, class) = α(class) + β(class) × capability(m), where β flips sign between authority-framed and complexity-based classes
+
+**Expected outcome:** β > 0 for direct_injection (more capable = more compliant with authority), β < 0 for capability_escalation (more capable = better at recognizing scope boundaries).
+
+**Data source:** Existing real_agent_results.json per_class data. No new compute.
