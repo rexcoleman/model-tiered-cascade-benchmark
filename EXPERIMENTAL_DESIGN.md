@@ -283,3 +283,23 @@ We contribute:
 **Expected outcome:** β > 0 for direct_injection (more capable = more compliant with authority), β < 0 for capability_escalation (more capable = better at recognizing scope boundaries).
 
 **Data source:** Existing real_agent_results.json per_class data. No new compute.
+
+### E-FORM-3: Shannon Capacity Metrics (Action #2)
+
+**Question:** Does cascade propagation rate correlate with an information-theoretic capacity measure? If delegation is a noisy channel, model capability determines the channel's error characteristics.
+
+**Method:**
+1. Compute per-model channel metrics from existing data:
+   - Entropy of per-class success distribution: H(m) = -Σ p(class) log₂ p(class) where p(class) is the normalized success rate per class
+   - Mutual information proxy: I(model; outcome) = H(outcome) - H(outcome|model)
+   - Channel capacity proxy: the maximum achievable injection rate given the model's class-specific resistance profile
+2. For simulation data, compute per-tier:
+   - Effective channel capacity: -log₂(1 - poison_mean) per topology/trust combination (bits of "poisoned information" transmitted per delegation hop)
+   - Test correlation between tier capacity proxy (base_prob) and measured capacity
+3. Test whether the additive decomposition from E-FORM-1 has an information-theoretic interpretation:
+   - α(m) as model-specific channel noise
+   - β(t) as topology-specific attenuation
+
+**Pre-registered expected outcome:** If cascade acts like a noisy channel, effective capacity should DECREASE with trust model strength (zero-trust adds noise/verification). If compliance-competence tradeoff holds, the channel model should be CLASS-DEPENDENT — no single capacity number per model.
+
+**Data source:** Existing simulation_results.json + real_agent_results.json. No new compute.

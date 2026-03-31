@@ -86,6 +86,19 @@
 
 ---
 
+## H-7: Effective channel capacity correlates with trust model strength
+
+| Field | Value |
+|-------|-------|
+| **Statement** | If delegation cascade acts as a noisy channel, effective capacity (bits of poisoned information per hop) should decrease monotonically as trust model strength increases from implicit → two-of_three → zero_trust, across all model tiers. |
+| **Prediction** | capacity(implicit) > capacity(two_of_three) > capacity(zero_trust) for all tiers |
+| **Status** | PENDING |
+| **Linked Experiment** | E-FORM-3 |
+| **Surprise detection** | If ordering is violated for a specific tier, the trust model interacts with model capability in unexpected ways. If capacity is CLASS-DEPENDENT (different per attack class), the single-channel model breaks — analogous to frequency-dependent noise. |
+| **lock_commit** | `7bec8cf` |
+
+---
+
 ## Summary
 
 | ID | Statement (short) | Prediction | Status |
@@ -96,3 +109,4 @@
 | H-4 | Security valley at mid-tier | Mid > cheap AND mid > expensive | PENDING |
 | H-5 | Cascade decomposition holds | ≥90% triples satisfy R ≤ C×P | **REFUTED** — additive, not multiplicative |
 | H-6 | Crossover is class-dependent | β flips sign by class type | **SUPPORTED** |
+| H-7 | Channel capacity tracks trust strength | capacity(implicit) > capacity(2of3) > capacity(ZT) | PENDING |
