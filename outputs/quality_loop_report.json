@@ -1,5 +1,5 @@
 {
-  "date": "2026-03-30T23:00:32+00:00",
+  "date": "2026-03-31T01:05:28+00:00",
   "project": "/home/azureuser/model-tiered-cascade-benchmark",
   "score": -1,
   "threshold": 8.0,
@@ -8,13 +8,13 @@
   "warn": 0,
   "total_checks": 0,
   "structural_gaps": 1,
-  "fixable_gaps": 20,
+  "fixable_gaps": 21,
   "action": "ESCALATE_TO_HUMAN",
   "verdict": "BELOW_THRESHOLD — 1 structural gaps need human decision",
   "escalation_path": "/home/azureuser/model-tiered-cascade-benchmark/outputs/quality_loop_report.json",
-  "semantic_review": "PASS",
+  "semantic_review": "WARN",
   "semantic_fails": 0,
-  "semantic_warns": 0,
+  "semantic_warns": 3,
   "profile": "security-ml",
   "govml_version": "3.4",
   "gaps": [
@@ -38,6 +38,7 @@
     {"severity": "WARN", "classification": "FIXABLE", "message": "No test_measurement* files (R46 — add for Tier 2+)", "fix_hint": ""},
     {"severity": "WARN", "classification": "FIXABLE", "message": "No E0 sanity results (R47 — run before real experiments)", "fix_hint": ""},
     {"severity": "WARN", "classification": "FIXABLE", "message": "No sanity section in FINDINGS (R47)", "fix_hint": ""},
-    {"severity": "WARN", "classification": "FIXABLE", "message": "Blog 170 words < 1000 (R48)", "fix_hint": ""}
+    {"severity": "WARN", "classification": "FIXABLE", "message": "Blog 170 words < 1000 (R48)", "fix_hint": ""},
+    {"severity": "WARN", "classification": "FIXABLE", "message": "FINDINGS updated after blog — may be stale (R49)", "fix_hint": ""}
   ]
 }
