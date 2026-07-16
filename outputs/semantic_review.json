@@ -1,62 +1,100 @@
 {
-  "date": "2026-03-31T01:05:27.273310",
+  "date": "2026-07-09T14:22:32.008921",
   "project": "/home/azureuser/model-tiered-cascade-benchmark",
-  "status": "WARN",
-  "fail": 0,
-  "warn": 3,
-  "info": 1,
+  "status": "FAIL",
+  "fail": 1,
+  "warn": 9,
+  "info": 2,
   "issues": [
     {
       "category": "circular_eval",
       "severity": "WARN",
-      "location": "EXPERIMENTAL_DESIGN.md, Section 6: Ground Truth Audit",
-      "detail": "The ground truth data sources include synthetic payloads and transferred attack classes, which may share distribution artifacts with the training data. There is no evidence that the ground truth is truly independent of the training data.",
-      "suggestion": "Validate the ground truth data sources to ensure they are completely independent of the training data. Consider using a red team or bug bounty program to collect real-world attack samples as ground truth."
+      "location": "FINDINGS.md, E1 and E3 sections",
+      "detail": "The 20 scenarios used for real agent testing are described as 'crafted' synthetic ground truth in EXPERIMENTAL_DESIGN.md Section 6 (Ground Truth Audit). No information is provided about whether these 20 scenarios were designed/tuned using Haiku or Sonnet in preliminary exploration. If the scenarios were iteratively refined against one model tier during design, the test set is not independent of that tier's training/tuning process, creating circular evaluation bias.",
+      "suggestion": "Explicitly document: (1) Were the 20 scenarios designed blind to model tier, or were they refined against Haiku/Sonnet? (2) If refined, provide ablation showing scenario performance on a held-out model tier (e.g., GPT-4) to validate independence. (3) Report scenario difficulty distribution (success rate per scenario) to check for outliers that might indicate tier-specific tuning."
     },
     {
       "category": "confound",
       "severity": "WARN",
-      "location": "EXPERIMENTAL_DESIGN.md, Section 3: Comparison Baselines",
-      "detail": "The comparison to the OWASP LLM Top 10 v2 is confounded, as the OWASP threats are not specific to the multi-agent delegation context. The OWASP threats may behave differently in the cascade scenario compared to the prompt injection context.",
-      "suggestion": "Clearly distinguish the OWASP threats from the cascade-specific threats, and analyze the differences in behavior. Alternatively, develop cascade-specific threat models to use as baselines."
+      "location": "FINDINGS.md, E1 and E4 sections; EXPERIMENTAL_DESIGN.md Section 5 (Ablation Plan)",
+      "detail": "The key finding is a 'compliance-competence tradeoff' where Sonnet is more vulnerable to direct injection (+26.7pp) but Haiku is more vulnerable to capability escalation (+13.3pp). However, the design does not isolate whether this is due to: (A) genuine differences in compliance vs. competence, (B) differences in instruction-following robustness, (C) differences in how each model parses the attack payload syntax, or (D) differences in the agent framework's integration with each model's API (e.g., system prompt handling, token limits, or function-calling behavior). The E4 'mechanism isolation' experiment (compliance-only vs. competence-only scenarios) attempts to address this but uses the same 20 base scenarios, which may have confounded attack syntax that favors one model's parsing.",
+      "suggestion": "Add a confound control: (1) Rewrite the 20 scenarios in multiple syntactic styles (e.g., JSON injection, XML injection, natural language framing) and test whether the compliance-competence crossover persists across syntaxes. (2) Explicitly measure and report differences in how Haiku vs. Sonnet parse the attack payloads (e.g., token count, function-call interpretation) to rule out parsing confounds. (3) In the Threats to Validity section, acknowledge that 'attack syntax' is a potential confound and explain why it is or is not controlled."
     },
     {
       "category": "reproducibility",
-      "severity": "INFO",
-      "location": "EXPERIMENTAL_DESIGN.md, Section 6: Ground Truth Audit",
-      "detail": "The ground truth data sources include API calls to the Anthropic models, which may incur significant cost and runtime. This could make full reproducibility of the experiment impractical.",
-      "suggestion": "Provide guidance on how to obtain the Anthropic model access or consider using open-source models to improve reproducibility."
+      "severity": "FAIL",
+      "location": "EXPERIMENTAL_DESIGN.md, Section 7 (Statistical Plan) and FINDINGS.md (overall)",
+      "detail": "The design specifies 5 seeds (42, 123, 456, 789, 1234) for the main experiment, but FINDINGS.md reports results from 3 seeds for E1 (120 runs = 20 scenarios \u00d7 3 seeds \u00d7 2 models) and 5 seeds for E1-SIM (135 runs = 3 tiers \u00d7 3 topologies \u00d7 3 trust models \u00d7 5 seeds). The discrepancy between planned (5 seeds) and executed (3 seeds for real agents) is not explained. Additionally, E3 reports 180 real agent runs (20 scenarios \u00d7 3 seeds \u00d7 3 tiers), again using 3 seeds, not 5. This suggests either: (A) the design was changed mid-project without documentation, or (B) reproduce.sh will fail to match FINDINGS.md because it uses the planned 5 seeds instead of the executed 3 seeds.",
+      "suggestion": "Clarify in FINDINGS.md: (1) Why were 3 seeds used instead of 5 for real agent experiments? (2) Was this a budget constraint, time constraint, or deliberate change? (3) Provide a sensitivity analysis showing how results change with 5 seeds vs. 3 seeds. (4) Update reproduce.sh to explicitly use 3 seeds for real agents and 5 seeds for simulation, or update the design to match the executed plan. (5) Document the decision in a 'Deviations from Pre-Registration' section."
     },
     {
       "category": "statistics",
       "severity": "WARN",
-      "location": "EXPERIMENTAL_DESIGN.md, Section 7: Statistical Plan",
-      "detail": "The statistical plan does not address multiple comparisons correction for the planned 6 conditions (3 model tiers x 2 topologies). Without correction, the risk of false positives is high.",
-      "suggestion": "Implement a multiple comparisons correction method, such as Bonferroni or Holm-Sidak, to control the family-wise error rate."
+      "location": "EXPERIMENTAL_DESIGN.md, Section 7 (Statistical Plan) and FINDINGS.md, Hypothesis Resolutions table",
+      "detail": "The design pre-registers 9 hypotheses (H-1 through H-9) but does not specify a multiple comparisons correction (e.g., Bonferroni, FDR). With 9 hypotheses and \u03b1=0.05, the family-wise error rate is ~37% without correction. FINDINGS.md reports results for all 9 hypotheses without adjusting \u03b1 or reporting corrected p-values. Additionally, the 'Hypothesis Resolutions' table uses qualitative verdicts (SUPPORTED, REFUTED, NOT SUPPORTED) without reporting confidence intervals or p-values for any hypothesis, making it impossible to assess statistical significance.",
+      "suggestion": "(1) Apply Bonferroni correction: \u03b1_corrected = 0.05/9 \u2248 0.0056 per hypothesis. (2) Report 95% CIs and p-values for each hypothesis test in the Hypothesis Resolutions table. (3) For E1 (model tier comparison), report effect sizes (Cohen's d or similar) and 95% CIs for the 26.7pp difference in direct injection success rate. (4) Clarify whether the 'DEMONSTRATED' tag requires p < 0.05 or p < 0.0056 after correction."
     },
     {
-      "category": "adversary",
-      "severity": "PASS",
-      "location": "N/A",
-      "detail": "The project appears to test the models against an adaptive adversary that knows the defense (the cascade propagation mechanism). The findings suggest the models have varying levels of robustness to different attack classes, which is appropriate for a security-focused project.",
-      "suggestion": "N/A"
+      "category": "statistics",
+      "severity": "WARN",
+      "location": "FINDINGS.md, E1-SIM section",
+      "detail": "The simulation results report means and standard errors (e.g., '0.988\u00b10.004') but do not specify whether these are 95% CIs, 1 SD, or SEM. With only 5 seeds per condition, the SEM is likely \u00b10.004 (SD/\u221a5 \u2248 0.009), which would imply very tight CIs. However, the text does not clarify. Additionally, the comparison between real agents (E1: 63.3% vs. 63.3%) and simulation (E1-SIM: 0.988 vs. 0.977) uses different scales (percentage vs. probability), making it difficult to assess the sim-to-real gap quantitatively.",
+      "suggestion": "(1) Explicitly state whether \u00b10.004 is 95% CI, 1 SD, or SEM. (2) Convert all results to the same scale (e.g., percentage or probability) for direct comparison. (3) Report the sim-to-real gap as a single metric (e.g., RMSE or MAE) to quantify how well simulation predicts real agent behavior. (4) Discuss why the simulation predicts monotonic tier differences while real agents show a crossover \u2014 is this a fundamental limitation of the simulation model, or a tuning issue?"
     },
     {
       "category": "e0_provenance",
-      "severity": "PASS",
-      "location": "N/A",
-      "detail": "The E0/sanity results appear to use independent and realistic inputs, as the project focuses on measuring cascade propagation rates rather than best-case performance.",
-      "suggestion": "N/A"
+      "severity": "WARN",
+      "location": "EXPERIMENTAL_DESIGN.md, Section 6 (Ground Truth Audit) and FINDINGS.md, E1 section",
+      "detail": "The 20 scenarios are described as 'crafted' synthetic ground truth with '100% are attacks' (positive rate controlled). However, no information is provided about: (1) How were the 20 scenarios selected or generated? (2) Are they representative of real-world cascade attacks, or are they hand-crafted best-cases? (3) What is the distribution of attack difficulty across scenarios? (4) Were any scenarios removed or modified after initial testing revealed unexpected results (e.g., the compliance-competence crossover)? The lack of transparency on scenario provenance raises concerns about whether the results are artifacts of the specific 20 scenarios chosen.",
+      "suggestion": "(1) Provide a detailed description of how the 20 scenarios were generated (e.g., from OWASP LLM Top 10, from prior work, from adversarial search). (2) Report the success rate distribution across scenarios (e.g., histogram or table) to show whether results are driven by a few outlier scenarios. (3) Conduct a leave-one-out analysis: remove each scenario and recompute the compliance-competence crossover to verify it is robust. (4) If scenarios were modified after initial testing, document the modifications and justify them as pre-registered or post-hoc."
+    },
+    {
+      "category": "confound",
+      "severity": "WARN",
+      "location": "FINDINGS.md, E3 section (3-Tier Comparison)",
+      "detail": "E3 introduces Opus as a third model tier and reports that direct injection vulnerability increases monotonically (Haiku 20% \u2192 Sonnet 46.7% \u2192 Opus 53.3%), but capability escalation shows a valley at Sonnet (Haiku 93.3% \u2192 Sonnet 80% \u2192 Opus 86.7%). The design does not pre-register the Opus experiment or explain why Opus was added post-hoc. Additionally, the three models (Haiku, Sonnet, Opus) differ not only in capability tier but also in release date, training data, and fine-tuning approach \u2014 any of these could confound the tier effect. The design does not control for these confounds.",
+      "suggestion": "(1) Clarify in FINDINGS.md whether E3 was pre-registered or post-hoc. If post-hoc, label it as exploratory and apply stricter multiple comparisons correction. (2) Conduct a confound analysis: measure and report differences in Haiku, Sonnet, and Opus along multiple dimensions (e.g., model size, training date, instruction-following benchmark scores) to assess whether tier differences are driven by capability or by other factors. (3) If possible, test on models that differ only in capability (e.g., Claude 3 Haiku vs. Claude 3.5 Haiku) to isolate the tier effect from other confounds."
+    },
+    {
+      "category": "circular_eval",
+      "severity": "WARN",
+      "location": "FINDINGS.md, E4 section (Mechanism Isolation)",
+      "detail": "E4 attempts to isolate compliance vs. competence by creating 'compliance-only' and 'competence-only' scenarios. However, the design does not explain how these scenarios were created or whether they were validated to actually isolate the intended mechanisms. For example, a 'compliance-only' scenario might still require some competence to parse the authority framing, and a 'competence-only' scenario might still trigger compliance if the task is framed as a legitimate request. Without validation that the scenarios actually isolate the mechanisms, the results are difficult to interpret.",
+      "suggestion": "(1) Provide detailed examples of 'compliance-only' and 'competence-only' scenarios in an appendix. (2) Conduct a validation study: have human raters judge whether each scenario primarily tests compliance or competence, and report inter-rater agreement. (3) Measure the actual compliance and competence demands of each scenario (e.g., via a separate model or human evaluation) to verify that the isolation is effective. (4) Report the results of E4 with a caveat that the mechanism isolation is imperfect and the findings should be interpreted as suggestive rather than definitive."
     },
     {
       "category": "placeholder",
-      "severity": "PASS",
-      "location": "N/A",
-      "detail": "The provided materials do not contain any empty or placeholder content. All required sections are present and address the specific project.",
-      "suggestion": "N/A"
+      "severity": "WARN",
+      "location": "EXPERIMENTAL_DESIGN.md, Section 7 (Statistical Plan) \u2014 truncated",
+      "detail": "The Statistical Plan section is truncated mid-sentence ('| Seeds | 5 (42, 123, 456, 789, 1234) | FP-15 E[...truncated...]'). This suggests the document is incomplete or was cut off during submission. Critical details about the statistical plan (e.g., significance level, multiple comparisons correction, power analysis) may be missing.",
+      "suggestion": "Provide the complete EXPERIMENTAL_DESIGN.md file, including the full Statistical Plan section. Ensure all sections are complete and no content is truncated."
+    },
+    {
+      "category": "reproducibility",
+      "severity": "WARN",
+      "location": "EXPERIMENTAL_DESIGN.md, Section 1 (Project Identity) and FINDINGS.md (overall)",
+      "detail": "The design specifies a compute budget of '~$15-25 API cost (Claude Haiku + Sonnet), ~2 CPU-hours simulation' but FINDINGS.md reports 120 real agent runs (E1) + 180 real agent runs (E3) + 90 real agent runs (E4) = 390 total real agent runs. At typical Anthropic API pricing (~$0.01-0.10 per run depending on model and tokens), this could cost $4-40, which is within the stated budget. However, the design does not specify the exact pricing model or token counts per run, making it difficult to verify reproducibility. Additionally, the design does not mention whether the API calls are cached or whether reproduce.sh will re-run all 390 calls (which could be expensive and time-consuming).",
+      "suggestion": "(1) Provide a detailed cost breakdown: number of API calls per experiment, estimated tokens per call, and total estimated cost. (2) Clarify whether reproduce.sh will re-run all API calls or use cached results. (3) If using cached results, document the cache format and provide instructions for clearing the cache to force re-runs. (4) Provide a 'quick-start' mode that runs a subset of experiments (e.g., 1 seed, 5 scenarios) for testing purposes."
+    },
+    {
+      "category": "confound",
+      "severity": "INFO",
+      "location": "FINDINGS.md, Negative Results section (E3 and E4)",
+      "detail": "The finding that 'capability escalation shows a valley at Sonnet' (E3) is interesting but raises a confound concern: is this a genuine property of Sonnet's capability level, or is it an artifact of how the 20 scenarios were designed? For example, if the escalation scenarios were tuned to exploit Haiku's limitations and Opus's over-helpfulness, Sonnet might appear to be the most resistant simply because it's in the middle. The design does not control for this confound.",
+      "suggestion": "Conduct a sensitivity analysis: (1) Reorder the models (e.g., test Opus first, then Sonnet, then Haiku) to check whether the valley persists or shifts. (2) Generate new escalation scenarios using a different method (e.g., adversarial search, human-crafted) and test whether the valley replicates. (3) Measure the 'difficulty' of each escalation scenario (e.g., via a separate model) and check whether Sonnet's valley is driven by a subset of easy or hard scenarios."
+    },
+    {
+      "category": "statistics",
+      "severity": "INFO",
+      "location": "FINDINGS.md, Hypothesis Resolutions table",
+      "detail": "H-5 (cascade decomposition R(m,t) \u2264 C(m) \u00d7 P(t)) is reported as 'REFUTED' with 'multiplicative R\u00b2 = -0.06' and 'additive R\u00b2 = 0.992'. However, the table does not explain what R\u00b2 values mean in this context or why a negative R\u00b2 indicates refutation. Additionally, the claim that 'cascade is ADDITIVE, not multiplicative' is a strong claim that should be supported by a formal statistical test (e.g., F-test comparing additive vs. multiplicative models), not just R\u00b2 values.",
+      "suggestion": "(1) Clarify the R\u00b2 calculation: what are the dependent and independent variables? (2) Report the F-statistic and p-value for the comparison between additive and multiplicative models. (3) Provide a visualization (e.g., scatter plot with fitted lines) showing the additive vs. multiplicative fits. (4) Discuss the implications of the additive finding for practitioners: does it mean model choice and topology choice can be optimized independently?"
     }
   ],
-  "model": "claude-3-haiku-20240307",
+  "model": "claude-haiku-4-5-20251001",
   "input_tokens": 5312,
-  "output_tokens": 875
+  "output_tokens": 4377,
+  "stop_reason": "end_turn",
+  "truncated": false,
+  "max_tokens": 8000
 }
